@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Bell, Search, Mic, MicOff, Globe, User, LogOut, X, Trash2, ArrowLeft, Phone, PhoneCall } from 'lucide-react';
+import { Bell, Search, Mic, MicOff, Globe, User, X, Trash2, ArrowLeft, Phone, PhoneCall } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
@@ -14,13 +14,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { toast } from 'sonner';
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
 import { SearchDropdown } from '@/components/layout/SearchDropdown';
@@ -60,7 +54,6 @@ export function Header() {
       }
     };
   }, []);
-  const { signOut } = useAuth();
   const deleteAlert = useDeleteAlert();
   const deleteAllAlerts = useDeleteAllAlerts();
   const markAlertRead = useMarkAlertRead();
@@ -139,11 +132,6 @@ export function Header() {
       setIsListening(false);
       toast.error(bn ? 'ভয়েস সার্চ শুরু করা যায়নি' : 'Could not start voice search');
     }
-  };
-
-  const handleLogout = async () => {
-    await signOut();
-    toast.success(language === 'bn' ? 'ডেমো সেশন লগ আউট হয়েছে' : 'Signed out of demo preview');
   };
 
   const unreadAlerts = alerts.filter((a) => !a.is_read).length;
@@ -357,14 +345,6 @@ export function Header() {
               >
                 <User className="w-4 h-4" />
                 <span>{language === 'bn' ? 'প্রোফাইল সেটিংস' : 'Profile Settings'}</span>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                onClick={handleLogout}
-                className="flex items-center gap-2 text-destructive focus:text-destructive"
-              >
-                <LogOut className="w-4 h-4" />
-                <span>{language === 'bn' ? 'লগ আউট' : 'Log Out'}</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

@@ -8,8 +8,6 @@ import { AddCropDialog } from '@/components/crops/AddCropDialog';
 import { AddLivestockDialog } from '@/components/livestock/AddLivestockDialog';
 import { AddPondDialog } from '@/components/fish/AddPondDialog';
 import { toast } from 'sonner';
-import { useAuth } from '@/contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
 
 interface QuickAction {
   id: string;
@@ -26,30 +24,15 @@ export function QuickActions() {
   const { language } = useLanguage();
   const { navigateTo } = useNavigation();
   const { farm } = useActiveFarm();
-  const { user } = useAuth();
-  const routerNavigate = useNavigate();
   const [showCropDialog, setShowCropDialog] = useState(false);
   const [showLivestockDialog, setShowLivestockDialog] = useState(false);
   const [showFishDialog, setShowFishDialog] = useState(false);
 
-  const promptSignup = () => {
-    toast.info(language === 'bn' ? 'এই ফিচার ব্যবহার করতে সাইন আপ করুন' : 'Please sign up to use this feature');
-    routerNavigate('/auth');
-  };
-
   const requireAuth = (cb: () => void) => {
-    if (!user) {
-      promptSignup();
-      return;
-    }
     cb();
   };
 
   const requireFarm = (cb: () => void) => {
-    if (!user) {
-      promptSignup();
-      return;
-    }
     if (!farm) {
       toast.error(language === 'bn' ? 'প্রথমে একটি খামার তৈরি করুন' : 'Please create a farm first');
       return;

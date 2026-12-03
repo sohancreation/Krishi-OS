@@ -140,10 +140,6 @@ export function PremiumPage() {
       toast.error(language === 'bn' ? 'ট্রানজেকশন আইডি দিন' : 'Enter transaction ID');
       return;
     }
-    if (!user) {
-      toast.error(language === 'bn' ? 'প্রথমে লগইন করুন' : 'Please login first');
-      return;
-    }
     if (!selectedPlan) return;
 
     setIsSubmitting(true);

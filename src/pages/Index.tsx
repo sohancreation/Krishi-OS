@@ -16,8 +16,6 @@ import { ProductionPage } from './ProductionPage';
 import { TutorialOverlay } from '@/components/tutorial/TutorialOverlay';
 import { useActiveFarm } from '@/hooks/useFarm';
 import { useAuth } from '@/contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
-import { toast } from 'sonner';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 function AppContent() {
@@ -28,7 +26,6 @@ function AppContent() {
   const { user } = useAuth();
   const [showTutorial, setShowTutorial] = useState(false);
   const { language } = useLanguage();
-  const routerNavigate = useNavigate();
 
   useEffect(() => {
     if (!user) return;
@@ -52,16 +49,6 @@ function AppContent() {
   const handleOpenTutorial = () => setShowTutorial(true);
 
   const navigateTo = (page: string, params?: Record<string, any>) => {
-    if (!user && page !== 'dashboard') {
-      toast.info(
-        language === 'bn'
-          ? 'এই ফিচার ব্যবহার করতে সাইন আপ করুন'
-          : 'Please sign up to use this feature'
-      );
-      routerNavigate('/auth');
-      return;
-    }
-
     if (page !== currentPage) {
       setPageHistory(prev => [...prev, currentPage]);
     }

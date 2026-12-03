@@ -132,7 +132,6 @@ Krishi-OS/
 ├── src/
 │   ├── assets/                    # KrishiOS branding assets
 │   ├── components/                # UI screens, charts, search dropdown & modal wireframes
-│   │   ├── auth/                  # Onboarding & auth UI mockup
 │   │   ├── crops/ livestock/ fish/# Sector logging dialogs
 │   │   ├── dashboard/             # Overview cards, weather preview, Recharts ROI, alerts
 │   │   ├── finance/ production/   # Financial & harvest log forms

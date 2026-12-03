@@ -8,9 +8,6 @@ import { useFishPonds } from '@/hooks/useFishPonds';
 import { useActiveFarm } from '@/hooks/useFarm';
 import { useAlerts } from '@/hooks/useAlerts';
 import { EditFarmDialog } from '@/components/farm/EditFarmDialog';
-import { useAuth } from '@/contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
-import { toast } from 'sonner';
 
 interface StatCard {
   key: string;
@@ -25,8 +22,6 @@ interface StatCard {
 export function StatsCards() {
   const { t, language } = useLanguage();
   const [farmDialogOpen, setFarmDialogOpen] = useState(false);
-  const { user } = useAuth();
-  const routerNavigate = useNavigate();
   const { farm } = useActiveFarm();
   const { data: crops = [] } = useCrops(farm?.id);
   const { data: livestock = [] } = useLivestock(farm?.id);
@@ -113,11 +108,6 @@ export function StatsCards() {
 
   const handleCardClick = (action: StatCard['action']) => {
     if (action === 'farm-dialog') {
-      if (!user) {
-        toast.info(language === 'bn' ? 'এই ফিচার ব্যবহার করতে সাইন আপ করুন' : 'Please sign up to use this feature');
-        routerNavigate('/auth');
-        return;
-      }
       setFarmDialogOpen(true);
     } else {
       const sectionId = action === 'scroll-crops' ? 'section-crops'

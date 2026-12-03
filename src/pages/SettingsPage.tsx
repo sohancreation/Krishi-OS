@@ -1,17 +1,11 @@
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Globe, Bell, User, Lock, HelpCircle, LogOut, ChevronRight, Loader2, KeyRound, MapPin } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { mockPrototypeState } from '@/data/mockPrototypeStore';
-import { toast } from 'sonner';
-import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ProfileDialog } from '@/components/profile/ProfileDialog';
 import { EditFarmDialog } from '@/components/farm/EditFarmDialog';
 import { useActiveFarm } from '@/hooks/useFarm';
@@ -25,19 +19,14 @@ interface SettingsPageProps {
 
 export function SettingsPage({ onOpenTutorial }: SettingsPageProps) {
   const { language, setLanguage } = useLanguage();
-  const { user, updatePassword, signOut } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const bn = language === 'bn';
 
-  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const [profileDialogOpen, setProfileDialogOpen] = useState(false);
   const [farmDialogOpen, setFarmDialogOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [changingPassword, setChangingPassword] = useState(false);
   const { farm } = useActiveFarm();
-  const { setIsConfigOpen, publicKey } = useVapiVoice();
+  const { setIsConfigOpen } = useVapiVoice();
   const { isNative, isIOS } = usePwaInstall();
 
   const { data: profile } = useQuery({
@@ -46,43 +35,15 @@ export function SettingsPage({ onOpenTutorial }: SettingsPageProps) {
     enabled: !!user,
   });
 
-  const handleLogout = async () => {
-    await signOut();
-    toast.success(bn ? 'ডেমো সেশন লগ আউট হয়েছে' : 'Signed out');
-    navigate('/auth');
-  };
-
-  const handleChangePassword = async () => {
-    if (newPassword.length < 6) {
-      toast.error(bn ? 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে' : 'Password must be at least 6 characters');
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      toast.error(bn ? 'পাসওয়ার্ড মিলছে না' : 'Passwords do not match');
-      return;
-    }
-    setChangingPassword(true);
-    const { error } = await updatePassword(newPassword);
-    if (error) {
-      toast.error(error.message);
-    } else {
-      toast.success(bn ? 'পাসওয়ার্ড পরিবর্তন হয়েছে' : 'Password changed successfully');
-      setPasswordDialogOpen(false);
-      setNewPassword('');
-      setConfirmPassword('');
-    }
-    setChangingPassword(false);
-  };
-
   const settingsGroups = [
     {
       titleBn: 'সাধারণ', titleEn: 'General',
       items: [
-        { id: 'language', emoji: '🌐', titleBn: 'ভাষা', titleEn: 'Language', descBn: bn ? 'বাংলা নির্বাচিত' : 'Bengali selected', descEn: language === 'en' ? 'English selected' : 'English selected', action: 'toggle' as const, value: language === 'en' },
+        { id: 'language', emoji: '🌐', titleBn: 'ভাষা', titleEn: 'Language', descBn: bn ? 'বাংলা নির্বাচিত' : 'English selected', descEn: 'English selected', action: 'toggle' as const, value: language === 'en' },
         { id: 'notifications', emoji: '🔔', titleBn: 'বিজ্ঞপ্তি', titleEn: 'Notifications', descBn: 'সতর্কতা ও আপডেট পান', descEn: 'Receive alerts and updates', action: 'toggle' as const, value: true },
-        { id: 'vapi-voice', emoji: '🎙️', titleBn: 'Vapi এআই ভয়েস সেটিংস', titleEn: 'Vapi AI Voice Settings', descBn: publicKey ? 'পাবলিক API কি কনফিগার করা আছে' : 'API কি ও অ্যাসিস্ট্যান্ট আইডি সেট করুন', descEn: publicKey ? 'Public API key configured' : 'Set API key & assistant ID', action: 'link' as const },
-        ...(onOpenTutorial ? [{ id: 'tutorial', emoji: '🎬', titleBn: 'ভিডিও টিউটোরিয়াল ও গাইড', titleEn: 'Video Tutorial & Guide', descBn: '৩ মিনিটের পূর্ণ বাংলা নির্দেশিকা দেখুন', descEn: 'Watch 3-min walkthrough & app tour', action: 'link' as const }] : []),
-        ...(!isNative ? [{ id: 'install-app', emoji: '📱', titleBn: isIOS ? 'iPhone অ্যাপ ইনস্টল (PWA)' : 'মোবাইল অ্যাপ (iOS / Android)', titleEn: isIOS ? 'Install iPhone App (PWA)' : 'Mobile App (iOS / Android)', descBn: isIOS ? 'Safari দিয়ে হোম স্ক্রিনে iPhone অ্যাপ ইনস্টল করুন' : 'iPhone/Android PWA ইনস্টল বা KrishiOS.apk ডাউনলোড করুন', descEn: isIOS ? 'Add KrishiOS to your iPhone Home Screen via Safari' : 'Install home-screen PWA or download Android APK', action: 'link' as const }] : []),
+        { id: 'vapi-voice', emoji: '🎙️', titleBn: 'Vapi এআই ভয়েস প্রিভিউ', titleEn: 'Voice Preview Settings', descBn: 'Round 1 ভয়েস ইন্টারফেস প্রিভিউ কনফিগার করুন', descEn: 'Configure Round 1 voice UI preview', action: 'link' as const },
+        ...(onOpenTutorial ? [{ id: 'tutorial', emoji: '🎬', titleBn: 'ধাপে ধাপে অ্যাপ গাইড', titleEn: 'Interactive App Tour', descBn: '১৪ ধাপে সব ফিচার দেখুন', descEn: 'Explore all features in 14 interactive steps', action: 'link' as const }] : []),
+        ...(!isNative ? [{ id: 'install-app', emoji: '📱', titleBn: isIOS ? 'iPhone অ্যাপ ইনস্টল (PWA)' : 'ওয়েব অ্যাপ (PWA)', titleEn: isIOS ? 'Install iPhone App (PWA)' : 'Install Web App (PWA)', descBn: 'হোম স্ক্রিনে ওয়েব অ্যাপ ইনস্টল করুন', descEn: 'Install home-screen PWA prototype', action: 'link' as const }] : []),
       ],
     },
     {
@@ -92,11 +53,9 @@ export function SettingsPage({ onOpenTutorial }: SettingsPageProps) {
       ],
     },
     {
-      titleBn: 'অ্যাকাউন্ট', titleEn: 'Account',
+      titleBn: 'ডেমো প্রোফাইল', titleEn: 'Demo Profile',
       items: [
-        { id: 'profile', emoji: '👤', titleBn: 'প্রোফাইল', titleEn: 'Profile', descBn: 'নাম, ছবি এবং যোগাযোগ', descEn: 'Name, photo and contact', action: 'link' as const },
-        { id: 'change-password', emoji: '🔑', titleBn: 'পাসওয়ার্ড পরিবর্তন', titleEn: 'Change Password', descBn: 'আপনার পাসওয়ার্ড আপডেট করুন', descEn: 'Update your password', action: 'link' as const },
-        
+        { id: 'profile', emoji: '👤', titleBn: 'প্রোফাইল প্রিভিউ', titleEn: 'Profile Preview', descBn: 'নাম, জেলা এবং বিবরণ সম্পাদনা করুন', descEn: 'Edit demo farmer name, district and details', action: 'link' as const },
       ],
     },
   ];
@@ -112,8 +71,8 @@ export function SettingsPage({ onOpenTutorial }: SettingsPageProps) {
       <div className="bg-card rounded-2xl p-5 border border-border animate-fade-in cursor-pointer hover:bg-muted/30 transition-colors" style={{ animationDelay: '100ms' }} onClick={() => setProfileDialogOpen(true)}>
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center text-2xl text-primary-foreground font-bold shadow-lg overflow-hidden">
-            {(profile as any)?.avatar_url ? (
-              <img src={(profile as any).avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+            {profile?.avatar_url ? (
+              <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
             ) : (
               (profile?.full_name || user?.email || 'U').charAt(0).toUpperCase()
             )}
@@ -121,7 +80,7 @@ export function SettingsPage({ onOpenTutorial }: SettingsPageProps) {
           <div className="flex-1">
             <h3 className="font-semibold text-foreground text-lg">{profile?.full_name || (bn ? 'কৃষক' : 'Farmer')}</h3>
             <p className="text-sm text-muted-foreground">{user?.email}</p>
-            <p className="text-xs text-primary mt-1">{bn ? 'প্রোফাইল দেখুন ও সম্পাদনা করুন' : 'View & edit profile'}</p>
+            <p className="text-xs text-primary mt-1">{bn ? 'প্রোফাইল দেখুন ও সম্পাদনা করুন' : 'View & edit demo profile'}</p>
           </div>
         </div>
       </div>
@@ -137,7 +96,6 @@ export function SettingsPage({ onOpenTutorial }: SettingsPageProps) {
                   if (item.id === 'vapi-voice') setIsConfigOpen(true);
                   if (item.id === 'tutorial') onOpenTutorial?.();
                   if (item.id === 'install-app') setInstallOpen(true);
-                  if (item.id === 'change-password') setPasswordDialogOpen(true);
                   if (item.id === 'farm-settings') setFarmDialogOpen(true);
                   if (item.id === 'profile') setProfileDialogOpen(true);
                 }}>
@@ -157,41 +115,11 @@ export function SettingsPage({ onOpenTutorial }: SettingsPageProps) {
         </div>
       ))}
 
-      <button onClick={handleLogout} className="w-full flex items-center justify-center gap-2 p-4 bg-destructive/10 text-destructive rounded-2xl font-medium hover:bg-destructive/20 transition-colors touch-target animate-fade-in" style={{ animationDelay: '500ms' }}>
-        <LogOut className="w-5 h-5" />
-        <span>{bn ? 'লগ আউট' : 'Log Out'}</span>
-      </button>
-
-      {/* Change Password Dialog */}
-      <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <KeyRound className="w-5 h-5" /> {bn ? 'পাসওয়ার্ড পরিবর্তন' : 'Change Password'}
-            </DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label>{bn ? 'নতুন পাসওয়ার্ড' : 'New Password'}</Label>
-              <Input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="••••••••" minLength={6} />
-            </div>
-            <div className="space-y-2">
-              <Label>{bn ? 'পাসওয়ার্ড নিশ্চিত করুন' : 'Confirm Password'}</Label>
-              <Input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="••••••••" minLength={6} />
-            </div>
-            <Button onClick={handleChangePassword} className="w-full" disabled={changingPassword || !newPassword || !confirmPassword}>
-              {changingPassword ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-              {bn ? 'পাসওয়ার্ড পরিবর্তন করুন' : 'Change Password'}
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-
       <ProfileDialog open={profileDialogOpen} onOpenChange={setProfileDialogOpen} />
       <EditFarmDialog open={farmDialogOpen} onOpenChange={setFarmDialogOpen} farm={farm} />
       <InstallAppDialog open={installOpen} onOpenChange={setInstallOpen} />
 
-      <p className="text-center text-xs text-muted-foreground">KrishiOS v1.0.0 • {bn ? 'বাংলাদেশে তৈরি 🇧🇩' : 'Made in Bangladesh 🇧🇩'}</p>
+      <p className="text-center text-xs text-muted-foreground">KrishiOS Round 1 Prototype • {bn ? 'লগইন ছাড়াই সরাসরি ব্যবহারযোগ্য' : 'Open Demo Mode — No Login Required'}</p>
     </div>
   );
 }
