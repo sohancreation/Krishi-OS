@@ -4,10 +4,11 @@
 > **Team:** Code er Bhorta &nbsp;|&nbsp; **Category:** 2.1 Agriculture (Agro / Agritech) &nbsp;|&nbsp; **UN SDG:** Goal 2 (Targets 2.3 & 2.4)
 
 [![Event](https://img.shields.io/badge/Aethermind_2026-Round_1_Prototype-166534?style=for-the-badge)](https://github.com/sohancreation/Krishi-OS)
-[![Category](https://img.shields.io/badge/Category-Agritech-0284C7?style=for-the-badge)](#-overview)
+[![Live Prototype](https://img.shields.io/badge/Live_Prototype-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://krishi-os.netlify.app/)
+[![Demo Video](https://img.shields.io/badge/Demo_Video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/R9WSx8uGZLk?si=DJFlKhvxEjAqxUXO)
+[![Pitch Deck](https://img.shields.io/badge/Proposal_Doc-Google_Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1_o2-mzRXB6CEgE5C18F5urc_YnQyJAK8/view?usp=sharing)
 [![SDG 2](https://img.shields.io/badge/UN_SDG_2-Targets_2.3_%26_2.4-D97706?style=for-the-badge)](#-un-sdg-goal-2-alignment)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Tech](https://img.shields.io/badge/Frontend-React_18_%7C_TypeScript_%7C_Vite-646CFF?style=for-the-badge)](#-tech-stack)
 
 ---
 
@@ -21,12 +22,12 @@
 
 ## 📋 Submission Links (Round 1)
 
-| Deliverable | Link / Status | Notes |
+| Deliverable | Official Link | Notes |
 | :--- | :--- | :--- |
-| **1. Public GitHub Repository** | [`https://github.com/sohancreation/Krishi-OS`](https://github.com/sohancreation/Krishi-OS) | Static Round 1 Frontend Mockup & Docs (MIT Licensed) |
-| **2. Interactive Frontend Prototype** | [GitHub Pages](https://sohancreation.github.io/Krishi-OS/) / [Netlify Preview](https://krishios.netlify.app/) | Static React + Vite interactive UI preview (pre-loaded demo farm) |
-| **3. Lean Canvas / Pitch Deck (PDF)** | `Code_er_Bhorta_R1_PitchDeck.pdf` *(Google Drive Public Link)* | 7-slide deck aligned with Round 1 rubric |
-| **4. 3-Minute Bangla Video Pitch** | *YouTube Public / Unlisted Link* | Follows Sec 3.3 time plan; voiceover labeled as ElevenLabs AI TTS |
+| **1. Proposal Doc / Pitch Deck (PDF)** | [Google Drive — Proposal & Pitch Deck PDF](https://drive.google.com/file/d/1_o2-mzRXB6CEgE5C18F5urc_YnQyJAK8/view?usp=sharing) | 7-slide Lean Canvas & pitch deck aligned with Round 1 rubric |
+| **2. 3-Minute Bangla Demo Video** | [YouTube — Pitch & Demo Video](https://youtu.be/R9WSx8uGZLk?si=DJFlKhvxEjAqxUXO) | Follows Sec 3.3 time plan (`0:00–3:00`); ElevenLabs AI voiceover declared |
+| **3. Public GitHub Repository** | [`https://github.com/sohancreation/Krishi-OS`](https://github.com/sohancreation/Krishi-OS) | Static Round 1 Frontend Mockup & Docs (MIT Licensed) |
+| **4. Live Interactive Prototype** | [`https://krishi-os.netlify.app/`](https://krishi-os.netlify.app/) | Hosted on Netlify — static React + Vite UI preview (open demo, no login wall) |
 
 ---
 
@@ -115,7 +116,7 @@ In full compliance with **Section 7.2** of the Aethermind 2026 Rulebook, all AI 
 
 | Category | Tool / Service / Library | Usage Scope & Role |
 | :--- | :--- | :--- |
-| **AI Voice Generation (Audio)** | **ElevenLabs** | Generated natural Bengali female voiceover narration (`monika` voice tracks) for the **3-minute Round 1 YouTube Pitch Video** (watermarked / declared as AI-synthesized voice). |
+| **AI Voice Generation (Audio)** | **ElevenLabs** | Generated natural Bengali female voiceover narration (`monika` voice track) for the [3-minute Round 1 YouTube Pitch Video](https://youtu.be/R9WSx8uGZLk?si=DJFlKhvxEjAqxUXO) (watermarked / declared as AI-synthesized voice). |
 | **AI Coding & Design Assistance** | **Antigravity / AI Coding Assistants** | Assisted with Round 1 static UI mockup decoupling, responsive Tailwind layout polish, bilingual localization checks, and pitch deck / `README.md` structuring. |
 | **Open-Source UI & Build Stack** | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Radix UI, Recharts, TanStack Query, Lucide Icons, Zod, Sonner, Vitest | Core open-source web framework, charts, UI primitives, and test harness powering the Round 1 interactive mockup. |
 | **Video & Media Processing** | **FFmpeg / Python (`Pillow`, `pypdfium2`)** | Automated rendering and compositing of the 1080p pitch deck and 3-minute Bangla pitch video with timed captions and chapter visuals. |
